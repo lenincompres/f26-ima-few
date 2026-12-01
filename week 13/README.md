@@ -43,27 +43,32 @@ In `CharacterElement.js`:
 ```js
 class CharacterElement extends HTMLElement {
 
+  constructor(name) {
+    super();
+
+    this.name = name;
+    this.visits = 0;
+  }
+
   connectedCallback() {
 
-    const name = this.getAttribute("name");
+    this.name ??= this.getAttribute("name");
 
     const heading = document.createElement("h2");
-    heading.textContent = name;
+    heading.textContent = this.name;
 
     const button = document.createElement("button");
-    button.textContent = `Visit ${name}`;
+    button.textContent = `Visit ${this.name}`;
 
     const response = document.createElement("p");
     response.setAttribute("aria-live", "polite");
-
-    this.visits = 0;
 
     button.addEventListener("click", () => {
 
       this.visits++;
 
       response.textContent =
-        `You have visited ${name} ${this.visits} times.`;
+        `You have visited ${this.name} ${this.visits} times.`;
 
     });
 
